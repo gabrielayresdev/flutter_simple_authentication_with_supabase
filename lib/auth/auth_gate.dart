@@ -15,7 +15,7 @@ class AuthGate extends StatelessWidget {
       builder: (context, snapshot) {
         // Check for loading
         if (snapshot.connectionState == ConnectionState.waiting) {
-          return Scaffold(body: Center(child: CircularProgressIndicator()));
+          return Center(child: CircularProgressIndicator());
         }
 
         final session = snapshot.hasData ? snapshot.data!.session : null;
