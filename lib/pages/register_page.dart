@@ -16,9 +16,16 @@ class _RegisterPageState extends State<RegisterPage> {
   final _confirmPasswordController = TextEditingController();
 
   void register() async {
-    final email = _emailController.text;
-    final password = _passwordController.text;
-    final confirmPassword = _confirmPasswordController.text;
+    final email = _emailController.text.trim();
+    final password = _passwordController.text.trim();
+    final confirmPassword = _confirmPasswordController.text.trim();
+
+    if (email.isEmpty || password.isEmpty || confirmPassword.isEmpty) {
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text('Please fill all fields')));
+      return;
+    }
 
     if (password != confirmPassword) {
       ScaffoldMessenger.of(
@@ -28,7 +35,9 @@ class _RegisterPageState extends State<RegisterPage> {
     }
 
     try {
-      authService.signupWithEmailPassword(email, password);
+      await authService.signupWithEmailPassword(email, password);
+      // Check if the widget is still mounted before navigating
+      if (!mounted) return;
       Navigator.pop(context);
     } catch (error) {
       if (mounted) {
