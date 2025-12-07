@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_authentication/auth/auth_gate.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 
 void main() async {
+  await dotenv.load(fileName: ".env");
   await Supabase.initialize(
-    anonKey: const String.fromEnvironment('supabase_api_key'),
-    url: const String.fromEnvironment('supabase_project_url'),
+    anonKey: dotenv.env['supabase_api_key'] ?? '',
+    url: dotenv.env['supabase_project_url'] ?? '',
   );
 
   runApp(const MyApp());
